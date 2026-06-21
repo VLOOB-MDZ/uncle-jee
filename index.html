@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Uncle Jee Shawarma — Arab · Mediterania · Halal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary":                  "#EC2124",
+          "on-primary":               "#ffffff",
+          "primary-fixed":            "#ffdad6",
+          "primary-fixed-dim":        "#ffb4ab",
+          "secondary":                "#6a5c52",
+          "on-secondary":             "#ffffff",
+          "secondary-container":      "#f2dfd2",
+          "on-secondary-container":   "#706258",
+          "tertiary":                 "#7a5500",
+          "tertiary-fixed":           "#ffdeaa",
+          "tertiary-fixed-dim":       "#f3be60",
+          "background":               "#fff9ee",
+          "on-background":            "#1d1c15",
+          "surface":                  "#fff9ee",
+          "surface-container-lowest": "#ffffff",
+          "on-surface":               "#1d1c15",
+          "on-surface-variant":       "#5e3f3b",
+          "inverse-surface":          "#333029",
+          "inverse-on-surface":       "#f6f0e5",
+          "inverse-primary":          "#ffb4ab",
+          "outline":                  "#926e6a",
+          "outline-variant":          "#e8bcb7",
+          "surface-variant":          "#e8e2d7",
+        },
+        borderRadius: {
+          DEFAULT: "0.25rem",
+          lg:      "0.5rem",
+          xl:      "0.75rem",
+          card:    "14px",
+          full:    "9999px",
+        },
+        spacing: {
+          "stack-sm":       "8px",
+          "stack-md":       "24px",
+          "margin-mobile":  "16px",
+          "gutter":         "24px",
+          "stack-lg":       "48px",
+          "container-max":  "1280px",
+        },
+        fontFamily: {
+          "display": ["Libre Caslon Text", "serif"],
+          "body":    ["Plus Jakarta Sans", "sans-serif"],
+        },
+        fontSize: {
+          "display-mobile": ["40px", { lineHeight: "1.2", fontWeight: "700" }],
+          "headline-md":    ["32px", { lineHeight: "1.3", fontWeight: "600" }],
+          "headline-sm":    ["24px", { lineHeight: "1.4", fontWeight: "600" }],
+          "body-lg":        ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+          "body-md":        ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+          "label-md":       ["14px", { lineHeight: "1",   fontWeight: "600", letterSpacing: "0.05em" }],
+        },
+      },
+    },
+  }
+</script>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .rv.visible { opacity: 1; transform: translateY(0); }
+  .card-wrap { display: none; }
+  .card-wrap.show { display: contents; }
+  .tab-btn { transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
+  .tab-btn.active { background: #EC2124; color: #fff; box-shadow: 0 4px 16px rgba(236,33,36,0.28); }
+  .tab-btn:not(.active) { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.65); }
+</style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-fixed">
+
+<!-- Nav -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/10 flex justify-between items-center px-margin-mobile h-16">
+  <div class="flex flex-col leading-none">
+    <span class="font-display font-bold text-[18px] tracking-tight text-on-surface">Uncle Jee</span>
+    <span class="font-body text-[10px] font-semibold tracking-[0.2em] uppercase text-secondary mt-0.5">Shawarma</span>
+  </div>
+  <a href="https://wa.me/628138260090" class="bg-primary text-white font-body font-semibold text-[13px] tracking-widest uppercase px-5 py-2.5 rounded-full hover:opacity-90 active:scale-95" style="transition: opacity 0.15s ease, transform 0.15s ease;">
+    Pesan
+  </a>
+</nav>
+
+<!-- Hero -->
+<section class="pt-24 pb-stack-lg px-margin-mobile bg-surface">
+  <div class="max-w-container-max mx-auto flex flex-col items-center text-center rv">
+    <div class="flex items-center gap-2 bg-secondary-container/40 px-3 py-1.5 rounded-full mb-stack-md">
+      <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+      <span class="font-body font-semibold text-[11px] uppercase tracking-widest text-secondary">Arab · Mediterania · Halal</span>
+    </div>
+    <h1 class="font-display text-display-mobile mb-4" style="letter-spacing: -0.01em;">
+      Shawarma Autentik,<br><span class="italic font-normal">Setiap Hari.</span>
+    </h1>
+    <p class="font-body text-body-md text-secondary mb-stack-lg max-w-sm" style="line-height: 1.7;">
+      Nikmati perpaduan rempah rahasia dan daging pilihan yang dipanggang sempurna dengan tradisi asli Timur Tengah.
+    </p>
+    <a href="#menu" class="bg-inverse-surface text-inverse-on-surface font-body font-semibold text-[14px] tracking-wide px-8 py-4 rounded-full flex items-center gap-2 mb-stack-lg hover:opacity-90 active:scale-95" style="transition: opacity 0.15s ease, transform 0.15s ease;">
+      Lihat Menu <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+    </a>
+    <div class="relative w-full rounded-t-[32px] overflow-hidden shadow-2xl" style="aspect-ratio: 1.79/1;">
+      <img
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfihsB4nIpysF0YN8eH_HCNs9HP_zvPjmQDL9B5to9wPlGMBABlIYmA-iJ8C7cWPWarA9R4QhFDry3QQ5In4XV8xHdQnxDJF8TLFk-oMTDn4_dCG3C09TYIQdRhQ9FrD0rzE2FsCFvNIkrJmn1uqmjZmCgsVw1Ht2oM-snUJ4xzVSwLcIXaPmMmszB37QD48h97EQ-K40AmN9kJDwT1GBsO2-hiSe3ML33vH_z1njoFLWoVaNP5wgoVk1oY1E9a865ajXAE9zYVluy"
+        alt="Shawarma platter" class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(30,15,5,0.35) 0%, transparent 60%);"></div>
+      <div class="absolute top-4 right-4 flex flex-col gap-2 items-end">
+        <div class="backdrop-blur-md bg-white/60 px-3 py-1 rounded-full flex items-center gap-1 border border-white/20">
+          <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="font-body font-semibold text-[13px] text-on-surface">4.9</span>
+        </div>
+        <div class="backdrop-blur-md bg-white/60 px-3 py-1 rounded-full border border-white/20">
+          <span class="font-body font-semibold text-[10px] uppercase text-on-surface">1000+ pelanggan puas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu -->
+<section id="menu" class="bg-inverse-surface py-stack-lg">
+  <div class="max-w-container-max mx-auto px-margin-mobile">
+    <div class="mb-stack-lg rv">
+      <p class="font-body font-semibold text-[11px] uppercase tracking-[0.22em] text-tertiary-fixed mb-2">MENU KAMI</p>
+      <h2 class="font-display text-headline-md text-white">Apa yang kamu inginkan?</h2>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex gap-3 overflow-x-auto no-scrollbar pb-stack-md mb-stack-md rv">
+      <button onclick="switchTab(this,'semua')"    class="tab-btn active whitespace-nowrap px-5 py-2 rounded-full font-body font-semibold text-[13px] tracking-wide">Semua</button>
+      <button onclick="switchTab(this,'shawarma')" class="tab-btn whitespace-nowrap px-5 py-2 rounded-full font-body font-semibold text-[13px] tracking-wide">Shawarma</button>
+      <button onclick="switchTab(this,'mezze')"    class="tab-btn whitespace-nowrap px-5 py-2 rounded-full font-body font-semibold text-[13px] tracking-wide">Mezze</button>
+      <button onclick="switchTab(this,'dessert')"  class="tab-btn whitespace-nowrap px-5 py-2 rounded-full font-body font-semibold text-[13px] tracking-wide">Dessert</button>
+      <button onclick="switchTab(this,'minuman')"  class="tab-btn whitespace-nowrap px-5 py-2 rounded-full font-body font-semibold text-[13px] tracking-wide">Minuman</button>
+    </div>
+
+    <!-- Grid -->
+    <div id="menu-grid" class="grid grid-cols-2 gap-4 rv">
+
+      <div class="card-wrap show" data-cat="shawarma">
+        <div class="bg-white rounded-card overflow-hidden">
+          <div class="relative" style="aspect-ratio:1/1; overflow:hidden;">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyttS4F-xd5Q_w0PKqLGOLHuS1KwAIuBwERmEpTuU206fZFC5CwP3NWCZ0R78-uAVhPUFyv2yNLaQ_lVDdBUn3ZC2XmGIE62QuYaBdFEmPMNQJPBkfEv1GN5jox5FJf1UlA8aHM7paDf_-CzdyYfVj-tnpYdS5X1gUkWnJaH8J3GDlI2TfcA5QibbVKjHfKZLDZdw905uE2yugURC4Ay8k2U91dspvNp1cBGuEZ1gBdcq15P562c1V__qNH8ie3Jn0dhe-74mQlYwf"
+              alt="Chicken Shawarma" class="w-full h-full object-cover" style="transition: transform 0.5s ease;"
+              onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div class="absolute top-2 left-2 bg-primary px-2 py-1 rounded-lg">
+              <span class="font-body font-semibold text-[12px] text-white">Rp 45k</span>
+            </div>
+          </div>
+          <div class="p-3 text-left">
+            <h3 class="font-display font-semibold text-[16px] text-on-background mb-1 truncate">Chicken Shawarma</h3>
+            <p class="font-body text-[12px] text-secondary mb-2 line-clamp-2" style="line-height:1.4;">Ayam panggang dengan saus tahini spesial.</p>
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings:'FILL' 1;">star</span>
+              <span class="font-body font-semibold text-[12px] text-on-background">4.8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-wrap show" data-cat="shawarma">
+        <div class="bg-white rounded-card overflow-hidden">
+          <div class="relative" style="aspect-ratio:1/1; overflow:hidden;">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfihsB4nIpysF0YN8eH_HCNs9HP_zvPjmQDL9B5to9wPlGMBABlIYmA-iJ8C7cWPWarA9R4QhFDry3QQ5In4XV8xHdQnxDJF8TLFk-oMTDn4_dCG3C09TYIQdRhQ9FrD0rzE2FsCFvNIkrJmn1uqmjZmCgsVw1Ht2oM-snUJ4xzVSwLcIXaPmMmszB37QD48h97EQ-K40AmN9kJDwT1GBsO2-hiSe3ML33vH_z1njoFLWoVaNP5wgoVk1oY1E9a865ajXAE9zYVluy"
+              alt="Beef Shawarma" class="w-full h-full object-cover" style="transition: transform 0.5s ease;"
+              onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div class="absolute top-2 left-2 bg-primary px-2 py-1 rounded-lg">
+              <span class="font-body font-semibold text-[12px] text-white">Rp 52k</span>
+            </div>
+          </div>
+          <div class="p-3 text-left">
+            <h3 class="font-display font-semibold text-[16px] text-on-background mb-1 truncate">Beef Shawarma</h3>
+            <p class="font-body text-[12px] text-secondary mb-2 line-clamp-2" style="line-height:1.4;">Daging sapi pilihan dengan bumbu rempah khas.</p>
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings:'FILL' 1;">star</span>
+              <span class="font-body font-semibold text-[12px] text-on-background">4.9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-wrap show" data-cat="mezze">
+        <div class="bg-white rounded-card overflow-hidden">
+          <div class="relative" style="aspect-ratio:1/1; overflow:hidden;">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPy447kAz3wTI2_3ZqFQx1YlVMIoUZXpYA3PROUNf3ipK6rrowdua5C6OiCbzlJa-V_bN1KyOgYysSqONGP7B9GOaHeTBsLTCn0AwwQawmXLDo-izdpES0rgGZQLCZtsNBr1bdmlbauN7QjNdZ7jQYo7fUwnTtqlJ04YE3ZrZHDF-m400UTDx0ZXrUmAB1qbp-fpA4NLvGKUkpK95qPwgbv1jZwB5MKT6cn4pwp010hdUjxiMkpvWhBbSEpA8hRMTaShT7fMQ2BL3g"
+              alt="Mezze Platter" class="w-full h-full object-cover" style="transition: transform 0.5s ease;"
+              onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div class="absolute top-2 left-2 bg-primary px-2 py-1 rounded-lg">
+              <span class="font-body font-semibold text-[12px] text-white">Rp 65k</span>
+            </div>
+          </div>
+          <div class="p-3 text-left">
+            <h3 class="font-display font-semibold text-[16px] text-on-background mb-1 truncate">Mezze Platter</h3>
+            <p class="font-body text-[12px] text-secondary mb-2 line-clamp-2" style="line-height:1.4;">Hummus, falafel, dan pita hangat untuk berbagi.</p>
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings:'FILL' 1;">star</span>
+              <span class="font-body font-semibold text-[12px] text-on-background">5.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-wrap show" data-cat="dessert">
+        <div class="bg-white rounded-card overflow-hidden">
+          <div class="relative" style="aspect-ratio:1/1; overflow:hidden;">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyGknKZjmxL_V_wihigFpdNJhdVDI3QPGnVqoVhMeQfKOSfoDAOvobdpOYKicRLJ52GnvEGTUqSOOpkLKuceDrtz62wZyQV8J1w2yya0xFeQtdHdLdcz-7bk8YYj2O4Npgf4Zuzv4djLoAvA_APyVuT9VWMZ_ozc1GcQ1Dl2OgqOOALkkdbCAC1u5O-8ViXt8F7zO6ZOnZWB7BRFqz7w2mJJWk5mObxSyf9DURWDzxqTwdP_alGZ59w5Zio9a7iUaiMf3CnCckDCH7"
+              alt="Kunafa" class="w-full h-full object-cover" style="transition: transform 0.5s ease;"
+              onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div class="absolute top-2 left-2 bg-primary px-2 py-1 rounded-lg">
+              <span class="font-body font-semibold text-[12px] text-white">Rp 55k</span>
+            </div>
+          </div>
+          <div class="p-3 text-left">
+            <h3 class="font-display font-semibold text-[16px] text-on-background mb-1 truncate">Kunafa</h3>
+            <p class="font-body text-[12px] text-secondary mb-2 line-clamp-2" style="line-height:1.4;">Dessert keju manis dengan sirup gula dan taburan pistachio.</p>
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings:'FILL' 1;">star</span>
+              <span class="font-body font-semibold text-[12px] text-on-background">4.9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-wrap show" data-cat="dessert">
+        <div class="bg-white rounded-card overflow-hidden">
+          <div class="relative" style="aspect-ratio:1/1; overflow:hidden;">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh58eFoSZstq3NSZ1TTP1t8WJUDOZu0iV2LimbmUg9qCYuwV7J_g45DxiHSK3RQsIPjlwCzHY8MrEirB8m7ogqIjzb69mQqfmUYU8mfzp5l_F4mZ-HcPQLyUBXF2TVdJpLGy1K8xj2vyNeJ5mcAZs3q-d6qIGeDgiYzA067lmZzhMUsfnX_IR72B_r-eRt-VggjzUDcD7AGyHs1MwpoAR6a55jaTR419WVoWhZM_JOueW85vxUOfxAWL7RTmI4HBXbjh7BF5vVFigg"
+              alt="Umm Ali" class="w-full h-full object-cover" style="transition: transform 0.5s ease;"
+              onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div class="absolute top-2 left-2 bg-primary px-2 py-1 rounded-lg">
+              <span class="font-body font-semibold text-[12px] text-white">Rp 48k</span>
+            </div>
+          </div>
+          <div class="p-3 text-left">
+            <h3 class="font-display font-semibold text-[16px] text-on-background mb-1 truncate">Umm Ali</h3>
+            <p class="font-body text-[12px] text-secondary mb-2 line-clamp-2" style="line-height:1.4;">Puding roti Mesir yang kaya dengan kacang-kacangan dan kismis.</p>
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings:'FILL' 1;">star</span>
+              <span class="font-body font-semibold text-[12px] text-on-background">4.7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-wrap show" data-cat="minuman">
+        <div class="bg-white rounded-card overflow-hidden">
+          <div class="relative" style="aspect-ratio:1/1; overflow:hidden;">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4f9yJRsVGJiJmwBcXbtQY1y8GgSYgyXy1haE8RoCftTtPWD2g_HURbUSQlwUQLMfT7CbjDtKcQb5wKnlIpnHUoRoiNcMmohSDmdYEFkPERFF4CFHS_EsvqT2XxWoXLE6FyJTLySzY49kXnx0flszdVqH5xD0eIDgew4697Y_i_X5Hdxt3tMNYnc_AKGBPgPAeuTlld63J33KvHHVWHdNCEtssgEdLLpcOC3YXIFRVuEdJCh2964YXT-fa4tRmfVDFmT6IFy184kBi"
+              alt="Kopi Arab & Kurma" class="w-full h-full object-cover" style="transition: transform 0.5s ease;"
+              onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div class="absolute top-2 left-2 bg-primary px-2 py-1 rounded-lg">
+              <span class="font-body font-semibold text-[12px] text-white">Rp 35k</span>
+            </div>
+          </div>
+          <div class="p-3 text-left">
+            <h3 class="font-display font-semibold text-[16px] text-on-background mb-1 truncate">Kopi Arab &amp; Kurma</h3>
+            <p class="font-body text-[12px] text-secondary mb-2 line-clamp-2" style="line-height:1.4;">Kopi rempah tradisional disajikan dengan kurma pilihan.</p>
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings:'FILL' 1;">star</span>
+              <span class="font-body font-semibold text-[12px] text-on-background">4.9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="kontak" class="bg-surface py-stack-lg px-margin-mobile">
+  <div class="max-w-container-max mx-auto">
+    <div class="mb-stack-lg text-center rv">
+      <p class="font-body font-semibold text-[11px] uppercase tracking-[0.22em] text-primary mb-2">KONTAK</p>
+      <h2 class="font-display text-headline-md text-on-background">Hubungi kami kapan saja.</h2>
+    </div>
+    <div class="flex flex-col gap-3 mb-stack-lg rv">
+
+      <div class="flex items-center gap-4 bg-white p-4 rounded-card border border-outline-variant/20">
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-primary text-[20px]">call</span>
+        </div>
+        <div>
+          <p class="font-body font-semibold text-[11px] text-secondary uppercase tracking-widest mb-0.5">Telepon</p>
+          <p class="font-body font-bold text-[15px] text-on-background">0813-8260-090</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 bg-white p-4 rounded-card border border-outline-variant/20">
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-primary text-[20px]">location_on</span>
+        </div>
+        <div class="flex-1">
+          <p class="font-body font-semibold text-[11px] text-secondary uppercase tracking-widest mb-0.5">Lokasi</p>
+          <p class="font-body font-bold text-[15px] text-on-background">Jl. Kalisari No.II, Pekayon, Ps. Rebo, Jakarta Timur 13710</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 bg-white p-4 rounded-card border border-outline-variant/20">
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+        </div>
+        <div>
+          <p class="font-body font-semibold text-[11px] text-secondary uppercase tracking-widest mb-0.5">Jam Operasional</p>
+          <p class="font-body font-bold text-[15px] text-on-background">Senin – Minggu, 10:00 – 22:00</p>
+        </div>
+      </div>
+
+      <a href="https://www.instagram.com/uncle_jee/?hl=en" target="_blank" rel="noopener" class="flex items-center gap-4 bg-white p-4 rounded-card border border-outline-variant/20 hover:border-primary/30" style="transition: border-color 0.15s ease;">
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-primary text-[20px]">photo_camera</span>
+        </div>
+        <div>
+          <p class="font-body font-semibold text-[11px] text-secondary uppercase tracking-widest mb-0.5">Instagram</p>
+          <p class="font-body font-bold text-[15px] text-on-background">Uncle jee's (@uncle_jee)</p>
+        </div>
+      </a>
+
+    </div>
+
+    <a href="https://wa.me/628138260090" class="w-full bg-[#25D366] text-white font-body font-semibold text-[15px] py-4 rounded-full flex items-center justify-center gap-3 rv hover:opacity-90 active:scale-[0.98]" style="transition: opacity 0.15s ease, transform 0.15s ease;">
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Hubungi via WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-inverse-surface border-t border-outline/10 py-stack-lg flex flex-col items-center justify-center gap-stack-md px-margin-mobile text-center">
+  <div class="font-display font-bold text-[20px] text-white">Uncle Jee SHAWARMA</div>
+  <div class="flex gap-6">
+    <a href="#menu"   class="font-body font-semibold text-[13px] text-surface-variant/60 hover:text-primary-fixed-dim" style="transition: color 0.15s ease;">Menu</a>
+    <a href="#kontak" class="font-body font-semibold text-[13px] text-surface-variant/60 hover:text-primary-fixed-dim" style="transition: color 0.15s ease;">Lokasi</a>
+    <a href="#kontak" class="font-body font-semibold text-[13px] text-surface-variant/60 hover:text-primary-fixed-dim" style="transition: color 0.15s ease;">Kontak</a>
+    <a href="#"       class="font-body font-semibold text-[13px] text-surface-variant/60 hover:text-primary-fixed-dim" style="transition: color 0.15s ease;">Karir</a>
+  </div>
+  <p class="font-body text-[12px] text-surface-variant/50">© 2024 Uncle Jee Shawarma. Crafting Premium Hospitality.</p>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/628138260090" class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center z-[60]"
+   style="box-shadow: 0 8px 24px rgba(37,211,102,0.45); transition: transform 0.2s ease;"
+   onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"
+   onmousedown="this.style.transform='scale(0.93)'" onmouseup="this.style.transform='scale(1.1)'">
+  <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  function switchTab(btn, cat) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card-wrap').forEach(card => {
+      const match = cat === 'semua' || card.dataset.cat === cat;
+      card.classList.toggle('show', match);
+    });
+  }
+
+  const rv = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.rv').forEach(el => rv.observe(el));
+</script>
+</body>
+</html>
